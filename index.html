@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171411">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=1">
+  <meta name="description" content="Peça na Pizzaria Bino's: pizzas artesanais, porções e bebidas. Monte seu pedido online.">
+  <title>Pizzaria Bino's | Cardápio digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="top-strip"><span>🍕 Pizzas feitas na hora, do jeito que você gosta</span><span>Cardápio digital • Peça em poucos cliques</span></div>
+  <header class="cabecalho">
+    <div class="container topo">
+      <a href="#inicio" class="logo" aria-label="Pizzaria Bino's, início"><span class="logo-mark">B</span><span>Bino's <b>Pizzaria</b></span></a>
+      <nav class="navegacao" aria-label="Navegação principal"><a href="#inicio">Início</a><a href="#cardapio">Cardápio</a><a href="#sobre">A casa</a></nav>
+      <a class="header-cart" href="#carrinho"><span aria-hidden="true">🛒</span><span>Meu pedido</span><b id="header-count">0</b></a>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-conteudo">
+        <div class="hero-texto">
+          <span class="eyebrow"><i></i> PIZZAS • PORÇÕES • BEBIDAS</span>
+          <h1>Seu próximo<br>pedido favorito<br><em>está aqui.</em></h1>
+          <p>Pizzas preparadas na hora, porções caprichadas e bebidas bem geladas. Escolha, personalize e peça sem complicação.</p>
+          <div class="hero-acoes"><a href="#cardapio" class="botao botao-principal">Explorar cardápio <span>→</span></a><span class="hero-note">Monte do seu jeito</span></div>
+          <div class="hero-stats"><div><strong>14</strong><small>opções deliciosas</small></div><div><strong>100%</strong><small>vontade de repetir</small></div></div>
+        </div>
+        <div class="hero-visual"><div class="hero-photo"><img src="img/produtos/pizza-trio.jpg" alt="Pizzas artesanais variadas"></div><div class="photo-stamp"><span>🍕</span><b>Feito para<br>matar sua fome!</b></div><div class="hero-tag">BATEU A FOME?</div></div>
+      </div>
+    </section>
+    <section class="benefits"><div class="container benefits-grid"><div><span>🍕</span><p><b>Escolha sua pizza</b><small>Escolha seus sabores e adicionais</small></p></div><div><span>🍟</span><p><b>Complete o pedido</b><small>Porções e bebidas para acompanhar</small></p></div><div><span>💬</span><p><b>Peça pelo WhatsApp</b><small>Confira tudo antes de enviar</small></p></div></div></section>
+    <section class="cardapio secao" id="cardapio">
+      <div class="container">
+        <div class="section-heading"><div><span class="eyebrow"><i></i> ESCOLHA O QUE VAI PEDIR</span><h2>Cardápio <em>da casa</em></h2><p>Escolha seus favoritos e adicione ao pedido.</p></div><span class="menu-count" id="menu-count">14 opções</span></div>
+        <div class="menu-tools"><label class="search-box"><span>⌕</span><input id="busca-produtos" type="search" placeholder="Buscar no cardápio..." aria-label="Buscar produtos"></label><div class="categorias" id="categorias" aria-label="Categorias do cardápio"><button class="categoria ativa" data-categoria="todos">Todos</button><button class="categoria" data-categoria="pizzas">🍕 Pizzas</button><button class="categoria" data-categoria="porcoes">🍟 Porções</button><button class="categoria" data-categoria="bebidas">🥤 Bebidas</button><button class="categoria" data-categoria="sobremesas">🍫 Sobremesas</button></div></div>
+        <div class="produtos" id="lista-produtos" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="sobre secao" id="sobre"><div class="container sobre-inner"><div class="sobre-image"><img src="img/produtos/pizza-variedades.jpg" alt="Pizza artesanal" loading="lazy"><span>🧀</span></div><div class="sobre-text"><span class="eyebrow"><i></i> NOSSA ESSÊNCIA</span><h2>O capricho está<br><em>em cada detalhe.</em></h2><p>Na Pizzaria Bino's, cada pizza é preparada com cuidado e ingredientes selecionados. Escolha seus sabores, adicione seus extras e monte uma experiência do seu jeito.</p><a href="#cardapio" class="text-link">Montar meu pedido <span>→</span></a></div></div></section>
+    <section class="carrinho secao" id="carrinho"><div class="container cart-layout">
+      <div class="cart-intro"><span class="eyebrow"><i></i> QUASE LÁ</span><h2>Seu pedido,<br><em>do seu jeito.</em></h2><p>Confira os produtos e personalizações. Depois, preencha seus dados para enviar o pedido pelo WhatsApp.</p><div class="cart-assurance">🔒 Você confere o resumo antes de enviar.</div></div>
+      <div class="cart-panel"><div class="cart-panel-head"><div><h3>Resumo do pedido</h3><p id="contador-carrinho">0 itens no carrinho</p></div><span class="cart-icon">🛒</span></div>
+        <div id="itens-carrinho"><div class="empty-cart"><span>🛍️</span><b>Seu carrinho está vazio</b><small>Escolha algo delicioso no cardápio.</small><a href="#cardapio">Ver cardápio →</a></div></div>
+        <div class="dados-pedido"><label for="nome-cliente">Seu nome *</label><input type="text" id="nome-cliente" placeholder="Como podemos chamar você?" maxlength="80" autocomplete="name">
+          <label for="tipo-entrega">Como deseja receber? *</label><select id="tipo-entrega"><option value="Entrega">Entrega</option><option value="Retirada no local">Retirada no local</option></select>
+          <div id="endereco-wrap"><label for="endereco-cliente">Endereço para entrega *</label><input type="text" id="endereco-cliente" placeholder="Rua, número, bairro e complemento" maxlength="180" autocomplete="street-address"></div>
+          <label for="pagamento">Forma de pagamento *</label><select id="pagamento"><option value="Pix">Pix</option><option value="Cartão">Cartão</option><option value="Dinheiro">Dinheiro</option></select>
+          <div id="troco-wrap" hidden><label for="troco">Precisa de troco para quanto?</label><input type="text" id="troco" placeholder="Ex.: R$ 100,00" maxlength="30"></div>
+          <label for="observacoes">Observações gerais <span>(opcional)</span></label><textarea id="observacoes" rows="2" maxlength="300" placeholder="Alguma orientação para o pedido?"></textarea><p id="erro-pedido" role="alert" aria-live="polite"></p>
+        </div>
+        <div class="resumo-carrinho"><div class="total-line"><span>Subtotal dos produtos</span><strong id="total-carrinho">R$ 0,00</strong></div><small class="nota-entrega">Taxa de entrega, se houver, será confirmada no atendimento.</small><button class="botao botao-finalizar" type="button" id="finalizar-pedido" disabled>Enviar pedido pelo WhatsApp <span>→</span></button><button class="clear-cart" type="button" id="limpar-carrinho">Limpar carrinho</button></div>
+      </div>
+    </div></section>
+    <section class="final-cta"><div class="container"><span>🤤</span><div><h2>A fome não espera.</h2><p>Escolha seus favoritos e monte seu pedido.</p></div><a href="#cardapio" class="botao botao-claro">Ver cardápio <span>→</span></a></div></section>
+  </main>
+  <footer class="rodape"><div class="container footer-inner"><a href="#inicio" class="logo"><span class="logo-mark">B</span><span>Bino's <b>Pizzaria</b></span></a><p>Feito com carinho para quem ama comer bem.</p><small>© 2026 Pizzaria Bino's. Cardápio demonstrativo.</small></div></footer>
+  <div class="modal-backdrop" id="modal-produto" hidden><section class="produto-modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo"><button class="modal-fechar" id="fechar-modal" aria-label="Fechar">×</button><div class="modal-grid"><div class="modal-foto"><img id="modal-imagem" src="" alt=""></div><div class="modal-conteudo"><span class="eyebrow" id="modal-categoria">PERSONALIZE</span><h2 id="modal-titulo">Produto</h2><p id="modal-descricao"></p><div id="opcoes-produto"></div><div class="modal-nota"><label for="nota-item">Observação deste item <span>(opcional)</span></label><textarea id="nota-item" rows="2" maxlength="180" placeholder="Ex.: bem passado, molho à parte..."></textarea></div><div class="modal-final"><div><small>Valor do item</small><strong id="modal-preco">R$ 0,00</strong></div><div class="modal-qtd"><button id="qtd-menos" type="button" aria-label="Diminuir quantidade">−</button><b id="qtd-valor">1</b><button id="qtd-mais" type="button" aria-label="Aumentar quantidade">+</button></div></div><button class="botao botao-principal modal-adicionar" id="confirmar-produto" type="button">Adicionar ao pedido <span>→</span></button></div></div></section></div>
+  <script src="script.js"></script>
+</body>
+</html>
